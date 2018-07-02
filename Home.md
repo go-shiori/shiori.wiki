@@ -13,5 +13,5 @@ Shiori is a simple bookmarks manager written in [Go](https://golang.org/) langua
 ## Resources
 
 - [Screenshots](https://github.com/RadhiFadlillah/shiori/wiki/Screenshots)
-- Installation
-- Usage
+- [Installation](https://github.com/RadhiFadlillah/shiori/wiki/Installation)
+- [Usage](https://github.com/RadhiFadlillah/shiori/wiki/Usage)
