@@ -26,7 +26,13 @@ On Windows, you can simply set the `PATH` by using the advanced system settings.
 
 ## Building From Source
 
-Make sure you have `go >= 1.9` installed, then run :
+Make sure you have `go >= 1.9` installed, then run:
+
+```
+go get github.com/RadhiFadlillah/shiori
+```
+
+or this to update:
 
 ```
 go get -u github.com/RadhiFadlillah/shiori
