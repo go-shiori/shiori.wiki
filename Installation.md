@@ -26,16 +26,10 @@ On Windows, you can simply set the `PATH` by using the advanced system settings.
 
 ## Building From Source
 
-Make sure you have `go >= 1.9` installed, then run:
+Shiori uses Go module so make sure you have `go >= 1.11` installed, then run:
 
 ```
-go get github.com/RadhiFadlillah/shiori
-```
-
-or this to update:
-
-```
-go get -u github.com/RadhiFadlillah/shiori
+go get -u -v github.com/go-shiori/shiori
 ```
 
 ## Using Docker Image
