@@ -20,6 +20,7 @@ Contents
 ### [Advanced](#advanced-1)
 
 - [How to run `shiori` on start up ?](#how-to-run-shiori-on-start-up-)
+- [How to cross compile from Linux to Windows ?](#how-to-cross-compile-from-linux-to-windows-)
 
 General
 ---
@@ -154,3 +155,21 @@ There are several methods to run `shiori` on start up, however the most recommen
     ```sh
     systemctl enable --now shiori
     ```
+
+### How to cross compile from Linux to Windows ?
+
+First we need to install `mingw-w64` for cross compiling. Assuming you are using Ubuntu the command will look like this :
+
+```
+$ sudo apt-get install gcc-mingw-w64
+```
+
+Now we can build for Windows 64-bit and 32-bit. To do so, `cd` to the `shiori` directory then run following commands :
+
+```sh
+# For Windows 64-bit
+GOOS=windows GOARCH=amd64 CC=x86_64-w64-mingw32-gcc CGO_ENABLED=1 go build -o shiori-windows-amd64.exe
+
+# For Windows 32-bit
+GOOS=windows GOARCH=386 CC=i686-w64-mingw32-gcc CGO_ENABLED=1 go build -o shiori-windows-386.exe
+```
