@@ -1,25 +1,25 @@
 Contents
 ---
 
-### General
+### [General](#general-1)
 
-- What is this project ?
-- How does it compare to other bookmarks manager ?
-- What are the system requirements ?
-- What is the status for this app ?
-- Is this app actively maintained ?
-- How to make a contribution ?
-- How to make a donation ?
+- [What is this project ?](#what-is-this-project-)
+- [How does it compare to other bookmarks manager ?](#how-does-it-compare-to-other-bookmarks-manager-)
+- [What are the system requirements ?](#what-are-the-system-requirements-)
+- [What is the status for this app ?](#what-is-the-status-for-this-app-)
+- [Is this app actively maintained ?](#is-this-app-actively-maintained-)
+- [How to make a contribution ?](#how-to-make-a-contribution-)
+- [How to make a donation ?](#how-to-make-a-donation-)
 
-### Common issues
+### [Common issues](#common-issues-1)
 
-- Where is MacOS prebuilt binary ?
-- What is the default account to login at the first time ?
-- Why my old accounts can't do anything after upgrading Shiori to v1.5.0 ?
+- [Where is MacOS prebuilt binary ?](#where-is-macos-prebuilt-binary-)
+- [What is the default account to login at the first time ?](#what-is-the-default-account-to-login-at-the-first-time-)
+- [Why my old accounts can't do anything after upgrading Shiori to v1.5.0 ?](#why-my-old-accounts-cant-do-anything-after-upgrading-shiori-to-v150-)
 
-### Advanced
+### [Advanced](#advanced-1)
 
-- How to run `shiori` on start up ?
+- [How to run `shiori` on start up ?](#how-to-run-shiori-on-start-up-)
 
 General
 ---
