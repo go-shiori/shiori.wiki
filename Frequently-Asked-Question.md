@@ -29,16 +29,20 @@ General
 Shiori is a bookmarks manager that built with Go. I've got the idea to make this after reading a comment on HN back in [April 2017](https://news.ycombinator.com/item?id=14203383) :
 
 ```
-... for me the dream bookmark manager would be something really simple with two commands like:
+... for me the dream bookmark manager would be something really simple 
+with two commands like:
 
 $ bookmark add http://...
 
 That will:
 
-a. Download a static copy of the webpage in a single HTML file, with a PDF exported copy, that also take 
-   care of removing ads and unrelated content from the stored content.
-b. Run something like http://smmry.com/ to create a summary of the page in few sentences and store it.
-c. Use NLP techniques to extract the principle keywords and use them as tags
+a. Download a static copy of the webpage in a single HTML file, with a
+   PDF exported copy, that also take care of removing ads and 
+   unrelated content from the stored content.
+b. Run something like http://smmry.com/ to create a summary of the page
+   in few sentences and store it.
+c. Use NLP techniques to extract the principle keywords and use them 
+   as tags
 
 And another command like:
 
@@ -47,10 +51,11 @@ $ bookmark search "..."
 That will:
 
 d. Not use regexp or complicated search pattern, but instead;
-e. Search in titles, tags, AND page content smartly and interactively, and;
-f. Sort/filter results smartly by relevance, number of matches, frequency, or anything else useful
-g. Storing everything in a git repository or simple file structure for easy synchronization, 
-   bonus point for browsers integrations.
+e. Search titles, tags, page content smartly and interactively, and;
+f. Sort/filter results smartly by relevance, number of matches, 
+   frequency, or anything else useful
+g. Storing everything in a git repository or simple file structure 
+   for easy synchronization, bonus point for browsers integrations.
 ```
 
 I do like using bookmarks and those idea sounds useful to me. More importantly, it seems possible enough to do. Not too hard that it's impossible for me, but not too easy that it doesn't teach me anything. Looking back now, the only thing that I (kind of) managed to do is a, b, d and e. But it's enough for me, so it's fine I guess :laughing:.
