@@ -1,10 +1,116 @@
-## Where is MacOS binary ?
+Contents
+---
+
+### General
+
+- What is this project ?
+- How does it compare to other bookmarks manager ?
+- What are the system requirements ?
+- What is the status for this app ?
+- Is this app actively maintained ?
+- How to make a contribution ?
+- How to make a donation ?
+
+### Common issues
+
+- Where is MacOS prebuilt binary ?
+- What is the default account to login at the first time ?
+- Why my old accounts can't do anything after upgrading Shiori to v1.5.0 ?
+
+### Advanced
+
+- How to run `shiori` on start up ?
+
+General
+---
+
+### What is this project ?
+
+Shiori is a bookmarks manager that built with Go. I've got the idea to make this after reading a comment on HN back in [April 2017](https://news.ycombinator.com/item?id=14203383) :
+
+```
+... for me the dream bookmark manager would be something really simple with two commands like:
+
+$ bookmark add http://...
+
+That will:
+
+a. Download a static copy of the webpage in a single HTML file, with a PDF exported copy, that also take 
+   care of removing ads and unrelated content from the stored content.
+b. Run something like http://smmry.com/ to create a summary of the page in few sentences and store it.
+c. Use NLP techniques to extract the principle keywords and use them as tags
+
+And another command like:
+
+$ bookmark search "..."
+
+That will:
+
+d. Not use regexp or complicated search pattern, but instead;
+e. Search in titles, tags, AND page content smartly and interactively, and;
+f. Sort/filter results smartly by relevance, number of matches, frequency, or anything else useful
+g. Storing everything in a git repository or simple file structure for easy synchronization, 
+   bonus point for browsers integrations.
+```
+
+I do like using bookmarks and those idea sounds useful to me. More importantly, it seems possible enough to do. Not too hard that it's impossible for me, but not too easy that it doesn't teach me anything. Looking back now, the only thing that I (kind of) managed to do is a, b, d and e. But it's enough for me, so it's fine I guess :laughing:.
+
+### How does it compare to other bookmarks manager ?
+
+To be honest I don't know. The only bookmarks manager that I've used is Pocket and the one that bundled in web browser. I do like Pocket though. However, since bookmarks is kind of sensitive data, I prefer it stays offline or in my own server.
+
+### What are the system requirements ?
+
+It runs in the lowest tier of Digital Ocean VPS, so I guess it should be able to run anywhere.
+
+### What is the status for this app ?
+
+It's stable enough to use and the database shouldn't be changed anymore. However, my bookmarks at most is only several hundred entries, therefore I haven't test whether it able to process or imports huge amount of bookmarks. If you would, please do try it.
+
+### Is this app actively maintained ?
+
+Yes, however the development pace might be really slow, especially when my day job is in busy season.
+
+### How to make a contribution ?
+
+Just like other open source projects, you can make a contribution by submitting issues or pull requests.
+
+### How to make a donation ?
+
+If you like this project, you can donate to me either via [PayPal](https://www.paypal.me/RadhiFadlillah) or [Ko-Fi](https://ko-fi.com/radhifadlillah).
+
+Common Issues
+---
+
+### Where is MacOS prebuilt binary ?
 
 Since `shiori` is using SQLite, it needs to be compiled using `cgo`. Therefore, to cross compile it from Linux, we need a cross compiler for `darwin`. This is hard because we need to download XCode and Apple's GCC compiler. There are multiple guides on how to do this, however I haven't got the time to do it. For more detail, you can check this [issue](https://github.com/mozilla/masche/issues/33) which trying to do it.
 
-## How to run `shiori` on start up ?
+### What is the default account to login at the first time ?
 
-There are several methods to run `shiori` on start up, however the most recommended is running it as a service. For example, if you are using `systemd` :
+The default account is `shiori` with password `gopher`.
+
+### Why my old accounts can't do anything after upgrading Shiori to v1.5.0 ?
+
+This issue happened because in Shiori v1.0.0 there are no account level, which means everyone is treated as owner. However, in Shiori v1.5.0 there are two account levels i.e. owner and visitor. The level difference is stored in [database](https://github.com/go-shiori/shiori/blob/master/internal/database/sqlite.go#L42-L48) as boolean value in column `owner` with default value false (which means by default all account is visitor, unless specified otherwise).
+
+Because in v1.5.0 by default all account is visitor, when updating from v1.0 to v1.5 all of the old accounts by default will be marked as visitor. Fortunately, when there are no owner registered in database, we can login as owner using default account.
+
+So, as workaround for this issue, you should :
+
+- Login as default account.
+- Go to options page.
+- Remove your old accounts.
+- Recreate them, but now as owner.
+
+For more details see [#148](https://github.com/go-shiori/shiori/issues/148).
+
+Advanced
+---
+
+### How to run `shiori` on start up ?
+
+There are several methods to run `shiori` on start up, however the most recommended is running it as a service. In this example we will assume you are using `systemd` and Shiori is run via `docker` :
 
 1. Create a service unit for `systemd` at `/etc/systemd/system/shiori.service`.
 
