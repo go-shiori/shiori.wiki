@@ -26,4 +26,4 @@ If you prefer, you can tell Shiori to use a MySQL/MariaDB database by setting th
 | `SHIORI_MYSQL_USER`    | Name of MySQL user          |
 | `SHIORI_MYSQL_PASS`    | Password for the above user |
 | `SHIORI_MYSQL_NAME`    | Name of database to use     |
-| `SHIORI_MYSQL_ADDRESS` | Address of MySQL server, e.g. `tcp(127.0.0.1:3306)` to tell Shiori it connect to a standard MySQL/MariaDB installation |
+| `SHIORI_MYSQL_ADDRESS` | Address of MySQL server, e.g. `tcp(127.0.0.1:3306)` to tell Shiori to connect to a standard MySQL/MariaDB installation |
