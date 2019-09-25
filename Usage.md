@@ -81,3 +81,5 @@ password: gopher
 Once login succeed you will be able to use the web interface. To add the new account, open the settings page and add accounts as needed :
 
 ![Options page](https://raw.githubusercontent.com/go-shiori/shiori/master/docs/screenshots/04-options.png)
+
+The first new account you add will become the owner and it will deactivate the "shiori:gopher" default user automatically.
