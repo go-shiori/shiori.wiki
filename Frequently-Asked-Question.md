@@ -116,9 +116,11 @@ Advanced
 
 ### How to run `shiori` on start up ?
 
-There are several methods to run `shiori` on start up, however the most recommended is running it as a service. In this example we will assume you are using `systemd` and Shiori is run via `docker` :
+There are several methods to run `shiori` on start up, however the most recommended is running it as a service.
 
 1. Create a service unit for `systemd` at `/etc/systemd/system/shiori.service`.
+
+* Shiori is run via `docker` :
 
     ```ini
     [Unit]
@@ -140,7 +142,21 @@ There are several methods to run `shiori` on start up, however the most recommen
     WantedBy=multi-user.target
     ```
 
-2. Set up data directory
+* Shiori without `docker`. Set absolute path to `shiori` binary. `--portable` sets the data directory to be alongside the executable.
+
+    ```ini
+    [Unit]
+    Description=Shiori service
+
+    [Service]
+    ExecStart=/home/user/go/bin/shiori serve --portable
+    Restart=always
+
+    [Install]
+    WantedBy=multi-user.target
+    ```
+
+2. Set up data directory if Shiori with `docker`
 
     This assumes, that the Shiori container has a runtime directory to store their
     database, which is at `/srv/machines/shiori`. If you want to modify that,
@@ -150,7 +166,7 @@ There are several methods to run `shiori` on start up, however the most recommen
     install -d /srv/machines/shiori
     ```
 
-3. Enable and start the container
+3. Enable and start the service
 
     ```sh
     systemctl enable --now shiori
