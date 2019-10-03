@@ -90,4 +90,7 @@ Once login succeed you will be able to use the web interface. To add the new acc
 
 The first new account you add will become the owner and it will deactivate the "shiori:gopher" default user automatically.
 
-When searching for bookmarks, you may use `tag:tagname` to include tags and `-tag:tagname` to exclude tags in the search bar. You can also use tags dialog to do this, by clicking on the tag name that you want to include or `Alt + Click` to exclude.
+When searching for bookmarks, you may use `tag:tagname` to include tags and `-tag:tagname` to exclude tags in the search bar. You can also use tags dialog to do this :
+
+- `Click` on the tag name to include it;
+- `Alt + Click` on the tag name to exclude it.
