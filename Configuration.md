@@ -15,7 +15,7 @@ By default, Shiori saves your bookmarks in one of the following directories:
 | Platform |                          Directory                           |
 |----------|--------------------------------------------------------------|
 | Linux    | `${XDG_DATA_HOME}/shiori` (default: `~/.local/share/shiori`) |
-| macOS    | `~/Application Support/shiori`                               |
+| macOS    | `~/Library/Application Support/shiori`                               |
 | Windows  | `%LOCALAPPDATA%/shiori`                                      |
 
 If you pass the flag `--portable` to Shiori, your data will be stored  in the `shiori-data` subdirectory alongside the shiori executable.
