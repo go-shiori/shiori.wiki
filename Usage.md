@@ -2,7 +2,7 @@ Before using `shiori`, make sure it has been installed on your system. By defaul
 
 - [Running Docker Container](#running-docker-container)
 - [Using Command Line Interface](#using-command-line-interface)
-- [Using Web Application](#using-web-application)
+- [Using Web Interface](#using-web-interface)
 
 ## Running Docker Container
 
