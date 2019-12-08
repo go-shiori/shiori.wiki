@@ -25,7 +25,7 @@ To specify a custom path, set the `SHIORI_DIR` environment variable.
 Database
 ---
 
-Shiori uses an SQLite3 database stored in the above data directory by default. If you prefer, you can also use MySQL or PostgreSQL database by setting it in environment variable.
+Shiori uses an SQLite3 database stored in the above data directory by default. If you prefer, you can also use MySQL or PostgreSQL database by setting it in environment variables.
 
 ### MySQL
 
@@ -46,4 +46,4 @@ Shiori uses an SQLite3 database stored in the above data directory by default. I
 | `SHIORI_PG_PASS`    | Password for the above user                |
 | `SHIORI_PG_NAME`    | Name of database to use                    |
 | `SHIORI_PG_HOST`    | Address of PostgreSQL server               |
-| `SHIORI_PG_PORT`    | Port number that used by PostgreSQL server |
+| `SHIORI_PG_PORT`    | Port number used by PostgreSQL server      |
