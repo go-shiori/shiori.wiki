@@ -95,6 +95,7 @@ Since `shiori` is using SQLite, it needs to be compiled using `cgo`. Therefore, 
 ### What is the default account to login at the first time ?
 
 The default account is `shiori` with password `gopher`.
+It is removed once another 'owner' account is created.
 
 ### Why my old accounts can't do anything after upgrading Shiori to v1.5.0 ?
 
