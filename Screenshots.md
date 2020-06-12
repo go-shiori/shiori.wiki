@@ -1,7 +1,7 @@
 Desktop
 ---
 
-<table>
+<table style="width:100%">
     <tr align="center">
         <td colspan="2">
             <b>Login screen</b>
@@ -75,7 +75,7 @@ Desktop
 Mobile
 ------
 
-<table>
+<table style="width:100%">
     <tr align="center">
         <td colspan="2">
             <b>Login screen</b>
