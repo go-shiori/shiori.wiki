@@ -94,3 +94,48 @@ When searching for bookmarks, you may use `tag:tagname` to include tags and `-ta
 
 - `Click` on the tag name to include it;
 - `Alt + Click` on the tag name to exclude it.
+
+
+## Improved import from shiori (based on [Issue 252](https://github.com/go-shiori/shiori/issues/252))
+
+The command `shiori` offers `shiori pocket` to import Pocket entries but it only imports them as links and not as complete entries.
+
+To import your bookmarks from [Pocket](https://getpocket.com/) with the text and images follow these simple steps:
+
+1. Export your entries from Pocket by visiting https://getpocket.com/export
+
+2. Save this shell script [*in your docker container or on the device that you are hosting shiori*]. Name it for instance `pocket2shiori.sh`. 
+
+   > Tip: checkout the wiki for [opening a console in the docker container](https://github.com/go-shiori/shiori/wiki/Usage/_edit#running-docker-container).
+   
+   ```sh
+   #!/bin/sh
+   # Extracting URLs from the exported HTML from getpocket.com/export
+   # In the following line $1 is the exported HTML from pocket 
+   #  which will be passed to this script as a CLI parameter
+   
+   grep -Eoi '<a [^>]+>' $1 | grep -Eo 'href="[^\"]+"' | cut -d'=' -f 2 | tr -d '"' | tac > pocket2shiori.txt
+   
+   # Reading the URLs one by one and adding to shiori
+   while IFS= read -r line; do
+       shiori add $line
+   done < pocket2shiori.txt
+   ```
+
+   
+
+3. Execute the shell script by running:
+
+   ```sh
+   pocket2shiori.sh 'path_to_your/pocket_export.html'
+   ```
+
+   > Tip: If you’re using shiori's docker container, ensure that the exported HTML from pocket is accessible inside the docker container.
+
+4. You should now see `shiori` importing your Pocket entries properly with the text and images.
+
+5. Optional: Once the import is complete you can clean up by running:
+
+```sh
+rm pocket2shiori.txt pocket2shiori.sh 'path_to_your/pocket_export.html'
+```
