@@ -96,11 +96,11 @@ When searching for bookmarks, you may use `tag:tagname` to include tags and `-ta
 - `Alt + Click` on the tag name to exclude it.
 
 
-## Improved import from shiori (based on [Issue 252](https://github.com/go-shiori/shiori/issues/252))
+## Improved import from Pocket
 
-The command `shiori` offers `shiori pocket` to import Pocket entries but it only imports them as links and not as complete entries.
+Shiori offers a [Command Line Interface](https://github.com/go-shiori/shiori/wiki/Usage/_edit#using-command-line-interface) with the command `shiori pocket` to import Pocket entries but with this can only import them as links and not as complete entries.
 
-To import your bookmarks from [Pocket](https://getpocket.com/) with the text and images follow these simple steps:
+To import your bookmarks from [Pocket](https://getpocket.com/) with the text and images follow these simple steps (based on [Issue 252](https://github.com/go-shiori/shiori/issues/252)):
 
 1. Export your entries from Pocket by visiting https://getpocket.com/export
 
