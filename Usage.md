@@ -123,5 +123,5 @@ You should now see `shiori` importing your Pocket entries properly with the text
 This is optional, but once the import is complete you can clean up by running:
 
 ```sh
-rm pocket2shiori.txt pocket2shiori.sh 'path_to_your/pocket_export.html'
+rm pocket2shiori.sh 'path_to_your/pocket_export.html'
 ```
