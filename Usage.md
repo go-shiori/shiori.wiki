@@ -104,7 +104,7 @@ To import your bookmarks from [Pocket](https://getpocket.com/) with the text and
 
 1. Export your entries from Pocket by visiting https://getpocket.com/export
 
-2. Download [this shell script](https://gist.githubusercontent.com/robocopAlpha/fa43b0e89f884826d3bd60f51e48b078/raw/pocket2shiori.sh). [*You need to download this in your docker container or on the device that you are hosting shiori*]. Name it for instance `pocket2shiori.sh`.
+2. Download [this shell script](https://gist.githubusercontent.com/dchakro/fa43b0e89f884826d3bd60f51e48b078/raw/pocket2shiori.sh). [*You need to download this in your docker container or on the device that you are hosting shiori*]. Name it for instance `pocket2shiori.sh`.
 
    > Tip: checkout the wiki for [opening a console in the docker container](https://github.com/go-shiori/shiori/wiki/Usage#running-docker-container).   
 
@@ -112,7 +112,7 @@ To import your bookmarks from [Pocket](https://getpocket.com/) with the text and
 
 Here are the commands you need to run:
    ```sh
-   curl -sSOL 'https://gist.githubusercontent.com/robocopAlpha/fa43b0e89f884826d3bd60f51e48b078/raw/pocket2shiori.sh'
+   curl -sSOL 'https://gist.githubusercontent.com/dchakro/fa43b0e89f884826d3bd60f51e48b078/raw/pocket2shiori.sh'
    chmod +x pocket2shiori.sh
    pocket2shiori.sh 'path_to_your/pocket_export.html'
    ```
