@@ -3,6 +3,8 @@ Before using `shiori`, make sure it has been installed on your system. By defaul
 - [Running Docker Container](#running-docker-container)
 - [Using Command Line Interface](#using-command-line-interface)
 - [Using Web Interface](#using-web-interface)
+- [Improved import from Pocket](#improved-import-from-pocket)
+- [Import from Wallabag](#import-from-wallabag)
 
 ## Running Docker Container
 
