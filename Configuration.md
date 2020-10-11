@@ -47,3 +47,6 @@ Shiori uses an SQLite3 database stored in the above data directory by default. I
 | `SHIORI_PG_NAME`    | Name of database to use                    |
 | `SHIORI_PG_HOST`    | Address of PostgreSQL server               |
 | `SHIORI_PG_PORT`    | Port number used by PostgreSQL server      |
+
+
+[wiki]: https://github.com/go-shiori/shiori/wiki
