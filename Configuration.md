@@ -35,7 +35,7 @@ Shiori uses an SQLite3 database stored in the above data directory by default. I
 | `SHIORI_MYSQL_USER`    | Name of MySQL user                                  |
 | `SHIORI_MYSQL_PASS`    | Password for the above user                         |
 | `SHIORI_MYSQL_NAME`    | Name of database to use                             |
-| `SHIORI_MYSQL_ADDRESS` | Address of MySQL server, e.g. `tcp(127.0.0.1:3306)` |
+| `SHIORI_MYSQL_ADDRESS` | Address of MySQL server, e.g. `tcp(127.0.0.1:3306)` or `unix(/tmp/mysqld.sock)` |
 
 ### PostgreSQL
 
