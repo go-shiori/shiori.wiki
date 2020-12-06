@@ -1,5 +1,24 @@
 This is a brief explanation of Shiori's API. For more examples you can import this [collection](https://github.com/go-shiori/shiori/blob/master/docs/postman/shiori.postman_collection.json) in Postman.
 
+#### Table of contents
+* [Auth](#Auth)
+  * [Log in](#Log-in)
+  * [Log out](#Log-out)
+* [Bookmarks](#Bookmarks)
+  * [Get Bookmarks](#Get-Bookmarks)
+  * [Add Bookmark](#Add-bookmark)
+  * [Edit Bookmark](#Edit-bookmark)
+  * [Delete Bookmark](#Delete-bookmark)
+* [Tags](#Tags)
+  * [Get Tags](#Get-tags)
+  * [Rename Tag](#Rename-tag)
+* [Accounts](#Accounts)
+  * [List Accounts](#List-accounts)
+  * [Create account](#Create-account)
+  * [Edit Account](#Edit-account)
+  * [Delete Accounts](#Delete-accounts)
+
+
 # Auth
 ## Log in
 Most actions require a session id. For that, you'll need to log in using your username and password.
@@ -76,7 +95,7 @@ Returns:
 }
 ```
 
-## Add a bookmark
+## Add bookmark
 Add a bookmark. For some reason, Shiori ignores the provided title and excerpt, and instead fetches them automatically. Note the tag format, a regular JSON list will result in an error.
 
 |Request info|Value|
@@ -238,7 +257,7 @@ Body:
 }
 ```
 
-## Change account password
+## Edit account
 Changes an account's password or owner status.
 |Request info|Value|
 |-|-|
@@ -255,7 +274,7 @@ Body:
 }
 ```
 
-## Delete account
+## Delete accounts
 Deletes a list of users.
 |Request info|Value|
 |-|-|
