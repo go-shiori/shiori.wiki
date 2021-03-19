@@ -157,6 +157,70 @@ There are several methods to run `shiori` on start up, however the most recommen
     WantedBy=multi-user.target
     ```
 
+* Shiori without `docker` and without `--portable` but secure.
+
+     ```ini
+[Unit]
+Description=shiori service
+Requires=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/shiori serve
+Restart=always
+User=shiori
+Group=shiori
+
+Environment="SHIORI_DIR=/var/lib/shiori"
+DynamicUser=true
+PrivateUsers=true
+ProtectHome=true
+ProtectKernelLogs=true
+RestrictAddressFamilies=AF_INET AF_INET6
+StateDirectory=shiori
+SystemCallErrorNumber=EPERM
+SystemCallFilter=@system-service
+SystemCallFilter=~@chown
+SystemCallFilter=~@keyring
+SystemCallFilter=~@memlock
+SystemCallFilter=~@setuid
+DeviceAllow=
+
+CapabilityBoundingSet=
+LockPersonality=true
+MemoryDenyWriteExecute=true
+NoNewPrivileges=true
+PrivateDevices=true
+PrivateTmp=true
+ProtectControlGroups=true
+ProtectKernelTunables=true
+ProtectSystem=full
+ProtectClock=true
+ProtectKernelModules=true
+ProtectProc=noaccess
+ProtectHostname=true
+ProcSubset=pid
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+SystemCallArchitectures=native
+SystemCallFilter=~@clock
+SystemCallFilter=~@debug
+SystemCallFilter=~@module
+SystemCallFilter=~@mount
+SystemCallFilter=~@raw-io
+SystemCallFilter=~@reboot
+SystemCallFilter=~@privileged
+SystemCallFilter=~@resources
+SystemCallFilter=~@cpu-emulation
+SystemCallFilter=~@obsolete
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
+     ```
+
 2. Set up data directory if Shiori with `docker`
 
     This assumes, that the Shiori container has a runtime directory to store their
