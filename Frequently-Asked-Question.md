@@ -159,7 +159,7 @@ There are several methods to run `shiori` on start up, however the most recommen
 
 * Shiori without `docker` and without `--portable` but secure.
 
-     ```ini
+```ini
 [Unit]
 Description=shiori service
 Requires=network-online.target
@@ -219,7 +219,7 @@ UMask=0077
 
 [Install]
 WantedBy=multi-user.target
-     ```
+```
 
 2. Set up data directory if Shiori with `docker`
 
